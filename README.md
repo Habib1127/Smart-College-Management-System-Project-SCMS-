@@ -1,4 +1,4 @@
-# Smart College Management System · Daffodil International College
+# Smart College Management System 
 
 A full-stack, role-based **Smart College Management System** built with React, TypeScript, Express.js, MongoDB, and BetterAuth. It provides dedicated portals for **Super Admins**, **Department Admins**, **Teachers**, and **Students** to manage admissions, classes, attendance, exams, Bangladesh NCTB GPA 5.00 results, fees, payroll, routines, assignments, and notices from one unified workspace.
 
