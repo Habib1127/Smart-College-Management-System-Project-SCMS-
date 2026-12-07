@@ -1,4 +1,5 @@
 # Smart College Management System 
+Live link : https://smart-college-management-system-project.onrender.com/
 
 A full-stack, role-based **Smart College Management System** built with React, TypeScript, Express.js, MongoDB, and BetterAuth. It provides dedicated portals for **Super Admins**, **Department Admins**, **Teachers**, and **Students** to manage admissions, classes, attendance, exams, Bangladesh NCTB GPA 5.00 results, fees, payroll, routines, assignments, and notices from one unified workspace.
 
@@ -144,20 +145,7 @@ smart-college-management-system/
 
 ---
 
-## Environment Setup
 
-Copy `.env.example` to `.env` if running locally outside the sandbox and configure your values:
-
-| Variable | Description |
-| :--- | :--- |
-| `PORT` | Server port (defaults to `3000`) |
-| `APP_URL` | Base application URL used for CORS and BetterAuth trusted origins |
-| `MONGODB_URI` | MongoDB connection string (leave placeholder in dev to use embedded MongoDB) |
-| `MONGODB_DB_NAME` | Database name (defaults to `college_cms`) |
-| `SESSION_SECRET` / `BETTER_AUTH_SECRET` | Random secret key for signing sessions |
-| `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME`, `SUPER_ADMIN_PHONE` | Primary Super Admin credentials for CLI provisioning |
-
----
 
 ## Getting Started & Scripts
 
@@ -196,7 +184,3 @@ npm run build
 npm start
 ```
 
-### 4. Provision Primary Super Admin (CLI)
-```bash
-npm run make-admin -- admin@college.edu StrongPassword123
-```
