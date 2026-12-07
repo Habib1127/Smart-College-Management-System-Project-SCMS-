@@ -1,0 +1,6 @@
+{
+  "name": "Smart College Management System · Daffodil International College",
+  "description": "Role-based Smart College Management System for administrators, teachers, and students featuring admission, attendance, fees, routines, GPA 5.0 results, and assignments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

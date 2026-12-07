@@ -1,0 +1,276 @@
+@import "@heroui/styles";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Base Theme Tokens & Typography ─────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --background: #f5f1e7;
+    --foreground: #1c2333;
+    --surface: #fbf9f4;
+    --accent: #b8892b;
+    --accent-foreground: #ffffff;
+    --border: #e2dbc8;
+    --focus: #b8892b;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #f5f1e7;
+    color: #1c2333;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #0b1220;
+    color: #f1f5f9;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input,
+  select,
+  textarea {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: #b8892b;
+    box-shadow: 0 0 0 3px rgba(184, 137, 43, 0.16);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Smooth UI Motion Keyframes (Compositor-Only transform/opacity) ─────────────── */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes progressShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 180ms ease-out both;
+}
+
+.animate-drawer-slide {
+  animation: drawerSlideRight 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-slide-left {
+  animation: drawerSlideLeft 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-progress-shimmer {
+  animation: progressShimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter,
+  .animate-modal-pop,
+  .animate-backdrop-fade,
+  .animate-drawer-slide,
+  .animate-drawer-slide-left,
+  .animate-toast-in,
+  .animate-progress-shimmer {
+    animation: none !important;
+  }
+}
+
+/* ── Subtle Scrollbar Polish ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 149, 168, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 149, 168, 0.55);
+}
+
+/* ── Section Eyebrow Indicator (Bold, Non-Uppercase) ────────────────────────────── */
+.index-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #8c661c;
+}
+
+html.dark .index-tab {
+  color: #e9ce8e;
+}
+
+.index-tab::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background-color: #b8892b;
+  flex-shrink: 0;
+}
+
+html.dark .index-tab::before {
+  background-color: #d6a844;
+}
+
+/* ── Institutional Seal Badge (Auth Screens) ────────────────────────────────────── */
+.auth-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid #d6a844;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e9ce8e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+
+/* ── Print Utility (Transcripts, Routines & Money Receipts) ─────────────────────── */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-document-sheet,
+  #print-document-sheet * {
+    visibility: visible;
+  }
+
+  #print-document-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+}
